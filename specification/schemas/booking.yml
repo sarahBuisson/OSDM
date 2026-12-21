@@ -458,6 +458,12 @@ BookedOfferSummary:
       items:
         $ref: '#/BookingPartSummary'
       minItems: 1
+    tripSummaryRef:
+      type: string
+      description: ID of the outbound trip summary.
+    inboundTripSummaryRef:
+      type: string
+      description: ID of the inbound trip summary.
 Booking:
   type: object
   additionalProperties: false
@@ -676,6 +682,12 @@ BookingPartSummary:
       $ref: '#/BookingPartStatus'
     type:
       $ref: '#/BookingPartType'
+    createdOn:
+      type: string
+      format: date-time
+    bookingPartCode:
+      type: string
+      description: The unique booking code for the part in the provider system.
 BookingPartType:
   type: string
   enum:
@@ -928,6 +940,10 @@ BookingSearchResult:
       items:
         $ref: '#/BookedOfferSummary'
       minItems: 1
+    createdOn:
+      type: string
+      format: date-time
+      nullable: false
 BookingSplit:
   type: object
   additionalProperties: false
